@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>gestion des taches</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
     <h1>gestion des taches</h1>
@@ -12,7 +13,7 @@
 
     <h2>liste des taches</h2>
 
-    <table border="1" cellpadding="8" cellspacing="0">
+    <table>
         <thead>
             <tr>
                 <th>id</th>
@@ -29,19 +30,13 @@
                     <td>{{ $task->title }}</td>
                     <td>{{ $task->description }}</td>
                     <td>{{ $task->status === 'terminee' ? 'terminee' : 'en cours' }}</td>
-                    <td>
-                        <a href="{{ route('tasks.edit', $task) }}">modifier</a>
-                        @if ($task->status !== 'terminee')
-                            <form action="{{ route('tasks.terminer', $task) }}" method="POST">
-                                @csrf
-                                @method('PUT')
-                                <button type="submit">terminer</button>
-                            </form>
-                        @else
-                            <button type="button" disabled>terminee</button>
-                        @endif
-                        <a href="{{ route('tasks.confirm-delete', $task) }}">supprimer</a>
-                    </td>
+                    <td><a href="{{ route('tasks.edit', $task) }}">modifier</a>
+                    @if ($task->status !== 'terminee')
+                        <a href="{{ route('tasks.terminer', $task) }}">terminer</a>
+                    @else
+                        <a class="disabled">terminer</a>
+                    @endif
+                    <a href="{{ route('tasks.confirm-delete', $task) }}">supprimer</a></td>
                 </tr>
             @endforeach
         </tbody>

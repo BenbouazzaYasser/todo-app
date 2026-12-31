@@ -15,13 +15,13 @@ class TaskTest extends TestCase
         $enCours = Task::create([
             'title' => 'Préparer la réunion',
             'description' => 'Rassembler les documents du projet.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
 
         $terminee = Task::create([
             'title' => 'Répondre aux e-mails',
             'description' => 'Traiter les demandes des clients.',
-            'status' => Task::STATUS_TERMINEE,
+            'status' => 'terminee',
         ]);
 
         $response = $this->get(route('tasks.index'));
@@ -62,7 +62,7 @@ class TaskTest extends TestCase
         $this->assertDatabaseHas('tasks', [
             'title' => 'Nouvelle tâche',
             'description' => 'Description de la nouvelle tâche.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
     }
 
@@ -82,7 +82,7 @@ class TaskTest extends TestCase
         $task = Task::create([
             'title' => 'Titre actuel',
             'description' => 'Description actuelle.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
 
         $this->get(route('tasks.edit', $task))
@@ -99,7 +99,7 @@ class TaskTest extends TestCase
         $task = Task::create([
             'title' => 'Ancien titre',
             'description' => 'Ancienne description.',
-            'status' => Task::STATUS_TERMINEE,
+            'status' => 'terminee',
         ]);
 
         $response = $this->put(route('tasks.update', $task), [
@@ -113,7 +113,7 @@ class TaskTest extends TestCase
             'id' => $task->id,
             'title' => 'Nouveau titre',
             'description' => 'Nouvelle description.',
-            'status' => Task::STATUS_TERMINEE,
+            'status' => 'terminee',
         ]);
     }
 
@@ -122,7 +122,7 @@ class TaskTest extends TestCase
         $task = Task::create([
             'title' => 'Titre',
             'description' => 'Description.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
 
         $response = $this->put(route('tasks.update', $task), [
@@ -143,15 +143,15 @@ class TaskTest extends TestCase
         $task = Task::create([
             'title' => 'Tâche à terminer',
             'description' => 'Description.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
 
-        $response = $this->put(route('tasks.terminer', $task));
+        $response = $this->get(route('tasks.terminer', $task));
 
         $response->assertRedirect(route('tasks.index'));
         $this->assertDatabaseHas('tasks', [
             'id' => $task->id,
-            'status' => Task::STATUS_TERMINEE,
+            'status' => 'terminee',
         ]);
     }
 
@@ -160,7 +160,7 @@ class TaskTest extends TestCase
         $task = Task::create([
             'title' => 'Tâche à supprimer',
             'description' => 'Description.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
 
         $this->get(route('tasks.confirm-delete', $task))
@@ -175,7 +175,7 @@ class TaskTest extends TestCase
         $task = Task::create([
             'title' => 'Tâche à supprimer',
             'description' => 'Description.',
-            'status' => Task::STATUS_EN_COURS,
+            'status' => 'en_cours',
         ]);
 
         $response = $this->delete(route('tasks.destroy', $task));

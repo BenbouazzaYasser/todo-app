@@ -3,9 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class TaskController extends Controller
 {
@@ -23,16 +21,9 @@ class TaskController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string'],
-        ]);
+        $validated = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['required', 'string']]);
 
-        Task::create([
-            'title' => $validated['title'],
-            'description' => $validated['description'],
-            'status' => Task::STATUS_EN_COURS,
-        ]);
+        Task::create(['title' => $validated['title'], 'description' => $validated['description'], 'status' => 'en_cours']);
 
         return redirect()->route('tasks.index');
     }
@@ -44,10 +35,7 @@ class TaskController extends Controller
 
     public function update(Request $request, Task $task)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string'],
-        ]);
+        $validated = $request->validate(['title' => ['required', 'string', 'max:255'], 'description' => ['required', 'string']]);
 
         $task->update($validated);
 
@@ -56,9 +44,7 @@ class TaskController extends Controller
 
     public function terminer(Task $task)
     {
-        $task->update([
-            'status' => Task::STATUS_TERMINEE,
-        ]);
+        $task->update(['status' => 'terminee']);
 
         return redirect()->route('tasks.index');
     }
